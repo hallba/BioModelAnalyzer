@@ -1,6 +1,6 @@
 # Task T004: Let `build.sh run` mount a local config.js for OneDrive testing
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 20m
 **Dependencies:** None
 **Phase:** Phase 1 - Setup
@@ -98,9 +98,9 @@ build.sh uses `set -euo pipefail`; empty arrays need `${CONFIG_MOUNT[@]+"${CONFI
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-09
+**Actual Effort:** see session
+**Notes:** build.sh run/test mount config/config.js when present. Added .gitignore entries for config/config.js, config/production.env, config/nginx/bma.conf, config/ssl/, .env*. quickstart §2 updated.
 
 ---
 

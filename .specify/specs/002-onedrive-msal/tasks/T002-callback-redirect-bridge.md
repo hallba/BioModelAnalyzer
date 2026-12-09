@@ -1,6 +1,6 @@
 # Task T002: Replace callback.html with the MSAL redirect bridge and delete dead sample pages
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 45m
 **Dependencies:** None to edit; T001's build output is needed to test the page in a running image
 **Phase:** Phase 1 - Setup
@@ -97,9 +97,9 @@ Keeping script external lets nginx serve the page with `script-src 'self'` (T003
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-09
+**Actual Effort:** see session
+**Notes:** callback.html is the bridge page; callback.js lives at src/bma.client/html/callback.js (tracked, no force-add needed). Sample pages deleted and their entries removed from the defunct bma.client.csproj and both selfhost.wxs files.
 
 ---
 

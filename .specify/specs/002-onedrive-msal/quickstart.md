@@ -25,23 +25,21 @@ Microsoft Entra admin centre → App registrations → **New registration**:
 
 `config.js` is not baked into the image. In production, `scripts/generate-config.sh` writes
 `config/config.js` from `ONEDRIVE_CLIENT_ID`/`ONEDRIVE_REDIRECT_URI`, and
-`docker-compose.production.yml` mounts it at `/app/wwwroot/config.js`. `./build.sh run` does neither,
-so for local OneDrive testing, write the file and mount it yourself:
+`docker-compose.production.yml` mounts it at `/app/wwwroot/config.js`. Locally, `./build.sh run`
+mounts `config/config.js` the same way whenever the file exists (it is git-ignored):
 
 ```bash
 # from repo root
-./build.sh                # or: docker build -f src/BmaLinuxApi/Dockerfile -t bma-linux-api .
-mkdir -p /tmp/bma-dev && cat > /tmp/bma-dev/config.js <<'JS'
+cat > config/config.js <<'JS'
 window.BMA_CONFIG = {
     onedriveappid: "<application-client-id>",
     onedriveredirecturl: "http://localhost:8020/html/callback.html"
 };
 JS
-docker run --rm -p 8020:8020 -v /tmp/bma-dev/config.js:/app/wwwroot/config.js:ro bma-linux-api
+./build.sh run            # prints "Mounting config/config.js as /config.js"
 ```
 
-Open `http://localhost:8020/tool.html`. (Optionally, extend `build.sh run` to mount a local
-`config.js` when one exists; tracked as a task.)
+Open `http://localhost:8020/tool.html`. Delete `config/config.js` to run without OneDrive configured.
 
 Quick checks in the browser console on the tool page:
 

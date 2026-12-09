@@ -1,66 +1,28 @@
 <!-- Copyright (c) Microsoft Research 2016 -->
 <!-- License: MIT. See LICENSE -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
-    <title></title>
+    <meta charset="utf-8" />
+    <title>Signing in to OneDrive</title>
 </head>
 
 <body>
     <!--
-        NOTE: wl.js is intentionally NOT loaded here.
-        Loading it caused a second wl_auth cookie to be set at path /html/,
-        conflicting with the cookie set at / on the main page and triggering
-        "[WL] wl_auth cookie has multiple values" errors on every WL.init call.
+        OneDrive sign-in redirect page (MSAL.js v5 "redirect bridge").
 
-        Instead we parse the access_token directly from the URL fragment and
-        deliver it to the main page via two mechanisms:
-          1. BroadcastChannel (works even if window.opener is null due to
-             cross-origin redirect chains through login.live.com)
-          2. window.opener.postMessage as fallback for browsers without BroadcastChannel
+        This is the redirect URI registered on the Azure app (Single-page application platform).
+        Microsoft sign-in returns here inside the popup or the silent-renewal iframe; the bridge
+        relays the response to the main tool page over BroadcastChannel and closes the popup.
+
+        Keep this page minimal: no PublicClientApplication, no handleRedirectPromise, no app code,
+        no inline script (nginx serves it with script-src 'self'), and never log tokens or URLs.
+        It must not be served with a Cross-Origin-Opener-Policy header.
     -->
-    <script type="text/javascript">
-        (function () {
-            var hash = window.location.hash;
-            var params = {};
-            if (hash) {
-                hash.replace(/^#/, '').split('&').forEach(function (part) {
-                    var kv = part.split('=');
-                    if (kv.length === 2) {
-                        params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1]);
-                    }
-                });
-            }
-
-            if (params['access_token']) {
-                var msg = {
-                    type: 'wl_auth_token',
-                    access_token: params['access_token'],
-                    token_type: params['token_type'] || 'bearer',
-                    expires_in: params['expires_in'] || ''
-                };
-
-                // Primary: BroadcastChannel — survives cross-origin redirect chains
-                // that can null window.opener in modern browsers.
-                try {
-                    var bc = new BroadcastChannel('bma_onedrive_auth');
-                    bc.postMessage(msg);
-                    bc.close();
-                } catch (e) { /* BroadcastChannel not supported */ }
-
-                // Fallback: direct postMessage to opener if available
-                if (window.opener && !window.opener.closed) {
-                    try {
-                        window.opener.postMessage(msg, window.location.origin);
-                    } catch (e) { /* cross-origin opener blocked */ }
-                }
-            }
-
-            // Close the popup after a short delay to allow delivery
-            setTimeout(function () { window.close(); }, 300);
-        })();
-    </script>
+    <p id="status">Completing sign-in&hellip;</p>
+    <script src="../js/msal/msal-redirect-bridge.min.js"></script>
+    <script src="callback.js"></script>
 </body>
 
 </html>

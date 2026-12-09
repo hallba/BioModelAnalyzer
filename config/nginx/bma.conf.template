@@ -57,8 +57,14 @@ server {
     access_log /var/log/nginx/bma-access.log;
     error_log /var/log/nginx/bma-error.log;
 
-    # OAuth callback page — must not have X-Frame-Options: SAMEORIGIN because
-    # the WL SDK may load it in an iframe context during the auth handoff.
+    # OneDrive sign-in redirect page (MSAL.js v5 redirect bridge).
+    # Loaded in the sign-in popup and in MSAL's same-origin silent-renewal iframe.
+    # - only same-origin framing (the tool page) is allowed
+    # - scripts only from this origin (the bridge and callback.js are served locally)
+    # - never cached
+    # - must NOT send Cross-Origin-Opener-Policy, or the bridge cannot reach the opener
+    # nginx drops server-level add_header directives in a location that sets its own,
+    # so the standard security headers are repeated here.
     location = /html/callback.html {
         proxy_pass http://bma_backend;
         proxy_http_version 1.1;
@@ -67,10 +73,12 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
 
-        # Allow framing from any origin for OAuth popup/iframe flows
-        add_header X-Frame-Options "ALLOWALL" always;
-        # Override Content-Security-Policy to allow the WL SDK CDN origin
-        add_header Content-Security-Policy "default-src 'self' https://js.live.net; script-src 'self' 'unsafe-inline' https://js.live.net; frame-ancestors *;" always;
+        add_header Content-Security-Policy "default-src 'self'; script-src 'self'; frame-ancestors 'self'" always;
+        add_header Cache-Control "no-store" always;
+        add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header Referrer-Policy "no-referrer-when-downgrade" always;
     }
 
     # Proxy to BMA application

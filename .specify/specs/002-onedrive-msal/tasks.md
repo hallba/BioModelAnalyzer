@@ -23,10 +23,10 @@ description: "Task list for 002-onedrive-msal"
 
 Vendor MSAL, replace the callback page, fix callback headers, ease local config.
 
-- [ ] T001 [Pin MSAL and copy its browser files at build time](tasks/T001-pin-msal-vendor-files.md) — `src/bma.package/package.json`, `src/bma.package/package-lock.json`, `src/bma.package/Gruntfile.js`, `src/bma.client/tool.html`
-- [ ] T002 [P] [Replace callback.html with the MSAL redirect bridge and delete dead sample pages](tasks/T002-callback-redirect-bridge.md) — `src/bma.client/html/callback.html`, `src/bma.client/html/callback.js`, `src/bma.client/html/OneDriveRepository.html`, `src/bma.client/html/OneDriveSample.html`
-- [ ] T003 [P] [Harden nginx headers for the callback page](tasks/T003-nginx-callback-headers.md) — `config/nginx/bma.conf.template`
-- [ ] T004 [P] [Let `build.sh run` mount a local config.js for OneDrive testing](tasks/T004-build-sh-mount-config.md) — `build.sh`
+- [X] T001 [Pin MSAL and copy its browser files at build time](tasks/T001-pin-msal-vendor-files.md) — `src/bma.package/package.json`, `src/bma.package/package-lock.json`, `src/bma.package/Gruntfile.js`, `src/bma.client/tool.html`
+- [X] T002 [P] [Replace callback.html with the MSAL redirect bridge and delete dead sample pages](tasks/T002-callback-redirect-bridge.md) — `src/bma.client/html/callback.html`, `src/bma.client/html/callback.js`, `src/bma.client/html/OneDriveRepository.html`, `src/bma.client/html/OneDriveSample.html`
+- [X] T003 [P] [Harden nginx headers for the callback page](tasks/T003-nginx-callback-headers.md) — `config/nginx/bma.conf.template`
+- [X] T004 [P] [Let `build.sh run` mount a local config.js for OneDrive testing](tasks/T004-build-sh-mount-config.md) — `build.sh`
 
 ---
 

@@ -1,6 +1,6 @@
 # Task T001: Pin MSAL and copy its browser files at build time
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 1h
 **Dependencies:** None
 **Phase:** Phase 1 - Setup
@@ -114,9 +114,9 @@ MSAL 5.31.1 ships `lib/msal-browser.min.js` (UMD, sets `window.msal`) and `lib/r
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-09
+**Actual Effort:** see session
+**Notes:** Pinned @azure/msal-browser 5.31.1; lock regenerated in node:20-slim (also synced Karma deps that were missing from the old lock). Grunt prebuild copies both files to bma.client/js/msal/. Verified in image bma-linux-api:002-dev.
 
 ---
 

@@ -16,17 +16,25 @@ docker build -f src/BmaLinuxApi/Dockerfile -t "${IMAGE}" .
 
 echo "Build complete."
 
+# Optional local frontend config (OneDrive client ID etc.), in the same place production
+# generates it (scripts/generate-config.sh). Mounted read-only when present.
+CONFIG_MOUNT=()
+if [ -f config/config.js ]; then
+    CONFIG_MOUNT=(-v "$(pwd)/config/config.js:/app/wwwroot/config.js:ro")
+fi
+
 case "${1:-}" in
     run)
         docker rm -f "${CONTAINER}" 2>/dev/null || true
         echo "Starting ${CONTAINER} on port ${PORT}..."
-        docker run -d --name "${CONTAINER}" -p "${PORT}:${PORT}" "${IMAGE}"
+        [ ${#CONFIG_MOUNT[@]} -gt 0 ] && echo "Mounting config/config.js as /config.js"
+        docker run -d --name "${CONTAINER}" -p "${PORT}:${PORT}" ${CONFIG_MOUNT[@]+"${CONFIG_MOUNT[@]}"} "${IMAGE}"
         echo "Running at http://0.0.0.0:${PORT}/"
         ;;
     test)
         docker rm -f "${CONTAINER}" 2>/dev/null || true
         echo "Starting ${CONTAINER} on port ${PORT}..."
-        docker run -d --name "${CONTAINER}" -p "${PORT}:${PORT}" "${IMAGE}"
+        docker run -d --name "${CONTAINER}" -p "${PORT}:${PORT}" ${CONFIG_MOUNT[@]+"${CONFIG_MOUNT[@]}"} "${IMAGE}"
         echo "Running regression tests..."
         bash scripts/regression-test.sh "http://localhost:${PORT}"
         docker rm -f "${CONTAINER}" 2>/dev/null || true

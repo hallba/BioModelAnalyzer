@@ -1,6 +1,6 @@
 # Task T003: Harden nginx headers for the callback page
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 30m
 **Dependencies:** None
 **Phase:** Phase 1 - Setup
@@ -95,9 +95,9 @@ nginx does not inherit `add_header` directives into a location that declares its
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-09
+**Actual Effort:** see session
+**Notes:** Rendered template passes nginx -t in nginx:alpine (ssl_stapling warning expected with self-signed cert).
 
 ---
 
