@@ -45,6 +45,9 @@ RUN dotnet publish "src/BmaLinuxApi/BmaLinuxApi.csproj" \
 
 # Stage 3: Runtime
 FROM mcr.microsoft.com/dotnet/runtime-deps:8.0 AS final
+# curl is needed by the HEALTHCHECK below; runtime-deps does not include it.
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=build /app/publish .
 EXPOSE 8020

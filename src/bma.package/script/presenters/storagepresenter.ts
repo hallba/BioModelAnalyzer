@@ -137,8 +137,12 @@ module BMA {
                     console.log("Logout");
                 };
 
-                //TODO: Renable before producrion publish
-                connector.Enable(onLogin, onLoginFailed, onLogout);
+                // A storage-provider failure must never abort app start-up.
+                try {
+                    connector.Enable(onLogin, onLoginFailed, onLogout);
+                } catch (e) {
+                    console.error("OneDrive connector failed to initialise; continuing with local storage only.", e);
+                }
 
                 //that.driver.SetOnSignInCallback(function () {
                 //});

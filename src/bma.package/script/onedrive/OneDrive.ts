@@ -219,6 +219,15 @@ module BMA.OneDrive {
                 }
             });
 
+            // The retired Live SDK (js.live.net/v5.0/wl.js) no longer loads, so WL is
+            // undefined. Fail soft: OneDrive sign-in is unavailable, but app start-up
+            // must not be aborted. TODO: migrate to MSAL.js + Microsoft Graph.
+            if (typeof WL === "undefined" || !WL || !WL.Event || typeof WL.init !== "function") {
+                console.warn("OneDrive is unavailable: the Microsoft Live SDK (WL) is not loaded.");
+                $("#" + this.settings.SignInElementId).hide();
+                return;
+            }
+
             // Tertiary: WL SDK cookie path — may still fire in some browsers
             WL.Event.subscribe("auth.login", function (response) {
                 if (response.error) {
