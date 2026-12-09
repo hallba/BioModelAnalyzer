@@ -141,8 +141,11 @@ configuration) and load the tool.
 
 - The browser blocks the sign-in window: sign-in is only ever started by a user click; if the window is
   still blocked, the user is told to allow pop-ups for the site.
-- The user closes the sign-in window without finishing: BMA stays on local storage and no error dialog
-  is shown beyond a brief notice.
+- The user closes the sign-in window without finishing: BMA cannot detect this immediately; while
+  waiting it shows "Waiting for Microsoft sign-in…" with a Cancel option, and after at most 60 seconds
+  (or on Cancel) returns to local storage with a brief notice, without an error dialog.
+- The user restarts the browser: the stored connection cannot be reused (unless they chose Microsoft's
+  "Keep me signed in"), so the next OneDrive action shows the Reconnect prompt.
 - The user's organisation requires administrator approval for BMA: the user sees Microsoft's approval
   message; BMA remains usable with local storage.
 - The user declines consent: same as above.
@@ -175,8 +178,9 @@ configuration) and load the tool.
 
 - **FR-005**: While a connection is valid, BMA MUST renew access in the background without user
   interaction, so that no prompt appears during the first 24 hours after connecting.
-- **FR-006**: The connection MUST persist across page reloads and new tabs in the same browser profile
-  until it expires or the user disconnects.
+- **FR-006**: The connection MUST persist across page reloads and new tabs within the same browser
+  session until it expires or the user disconnects. After a full browser restart, the next OneDrive
+  action MAY require reconnecting (FR-007).
 - **FR-007**: When Microsoft requires the user to sign in again, BMA MUST show a "Reconnect to
   OneDrive" prompt at the user's next OneDrive action and, after successful reconnection, complete that
   action.
@@ -254,7 +258,9 @@ configuration) and load the tool.
 - The 24-hour limit on silent renewal is set by Microsoft for browser applications and is accepted;
   sessions longer than a day without any prompt are out of scope.
 - Keeping the connection in browser storage (so it survives reloads) is accepted, with the visible
-  disconnect control as the mitigation for shared computers.
+  disconnect control as the mitigation for shared computers. The sign-in platform protects this stored
+  connection with a key that lasts for the browser session, so a browser restart normally means
+  reconnecting; this is accepted.
 - Disconnect affects BMA only.
 - The existing storage panel layout is kept; changes are limited to connection status, the
   connect/disconnect control and the reconnect prompt.
