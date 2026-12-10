@@ -1,6 +1,6 @@
 # Task T017: Build, type-check and test verification
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 1h
 **Dependencies:** T001–T015
 **Phase:** Phase 8 - Polish & Verification
@@ -98,9 +98,9 @@ Making `tsc || true` strict is out of scope; record the pre-existing error count
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** docker build OK (bma-linux-api:002-dev); image ships js/msal/*.min.js, html/callback.js and the new tool.js. tsc: 245 errors, all pre-existing (missing-file references and old app.ts casts), none new in OneDrive code. Karma: 322 specs, all OneDrive specs pass; 19 failures are pre-existing (Monaco not loaded under Karma, empty describe in Keyframes/VariablesEditor tests). No js.live.net/WL/api.onedrive.com leftovers. Fail-soft covered by connector specs (missing msal, missing client ID, initialize rejection); no in-browser blocked-script check yet, so do it during T010.
 
 ---
 

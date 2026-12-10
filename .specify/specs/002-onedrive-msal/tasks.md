@@ -104,7 +104,7 @@ Goal: a visible control disconnects BMA only (FR-014, FR-015).
 Docs, build/test verification, acceptance and rollout.
 
 - [X] T016 [P] [Update deployment documentation for the new OneDrive setup](tasks/T016-update-deployment-docs.md) — `docs/deployment/PRODUCTION.md`, `docs/deployment/IMPLEMENTATION_SUMMARY.md`, `docs/LinuxDeployment.md`
-- [ ] T017 [Build, type-check and test verification](tasks/T017-build-test-verification.md) — `(verification) src/BmaLinuxApi/Dockerfile`, `src/bma.package/karma.conf.js`
+- [X] T017 [Build, type-check and test verification](tasks/T017-build-test-verification.md) — `(verification) src/BmaLinuxApi/Dockerfile`, `src/bma.package/karma.conf.js`
 - [ ] T018 [Full acceptance and production rollout (owner)](tasks/T018-acceptance-production-rollout.md) — `(no code) .specify/specs/002-onedrive-msal/quickstart.md`
 
 ---
