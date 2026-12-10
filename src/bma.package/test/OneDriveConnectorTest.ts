@@ -120,7 +120,7 @@ describe("BMA.OneDrive.OneDriveConnector", () => {
                 expect(logins.length).toEqual(0);
                 expect(failures.length).toEqual(0);
                 var notices = emitted.filter((e) => e.command === "OneDriveNotice");
-                expect(notices[0].args.message).toEqual("OneDrive sign-in was cancelled.");
+                expect(notices[0].args.kind).toEqual("cancelled");
                 done();
             });
         });
@@ -134,7 +134,7 @@ describe("BMA.OneDrive.OneDriveConnector", () => {
             connector.Connect();
             MsalStub.Settle(() => {
                 var notices = emitted.filter((e) => e.command === "OneDriveNotice");
-                expect(notices[0].args.message).toEqual("Allow pop-ups for this site to connect OneDrive.");
+                expect(notices[0].args.kind).toEqual("blocked");
                 done();
             });
         });

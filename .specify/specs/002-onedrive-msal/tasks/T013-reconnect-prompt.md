@@ -108,7 +108,7 @@ Popup must be opened directly from the click (no await beforehand).
 
 **Completed:** 2026-12-10
 **Actual Effort:** see session
-**Notes:** Deviation: all queued actions are resumed after reconnect (not just the newest per operation); Not now rejects them with a plain message. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
+**Notes:** Deviation: all queued actions are resumed after reconnect (not just the newest per operation); Not now rejects them with a plain message. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites). Revised after owner testing (2026-12-10): the Reconnect | Not now prompt is now a userdialog box (visible even with the storage panel closed); blocked-popup and network failures also show a dialog with OK; a user-cancelled sign-in shows nothing. Only the 'Waiting for Microsoft sign-in... Cancel' line remains beside the switcher.
 
 ---
 

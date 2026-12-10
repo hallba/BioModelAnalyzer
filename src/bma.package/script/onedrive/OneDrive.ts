@@ -476,7 +476,7 @@ module BMA.OneDrive {
     }
 
     /// Emits window.Commands "OneDriveStateChanged" { state, reason, pending } on every state change
-    /// and "OneDriveNotice" { message } for brief, non-modal notices.
+    /// and "OneDriveNotice" { kind: cancelled|blocked|network, message } after a failed sign-in.
     export class OneDriveConnector implements IOneDriveConnector {
         private settings: OneDriveSettings;
         private tokens: MsalTokenProvider;
@@ -662,11 +662,11 @@ module BMA.OneDrive {
         private ReportInteractiveFailure(failure: OneDriveAuthFailure): void {
             var kind = failure ? failure.kind : "error";
             if (kind === "cancelled") {
-                this.Notice("OneDrive sign-in was cancelled.");
+                this.Notice("cancelled", "OneDrive sign-in was cancelled.");
             } else if (kind === "blocked") {
-                this.Notice("Allow pop-ups for this site to connect OneDrive.");
+                this.Notice("blocked", "Your browser blocked the Microsoft sign-in window. Allow pop-ups for this site, then try connecting OneDrive again.");
             } else if (kind === "network") {
-                this.Notice("Could not reach Microsoft sign-in. Check your connection and try again.");
+                this.Notice("network", "Could not reach Microsoft sign-in. Check your connection and try again.");
             } else {
                 var code = failure && failure.code ? failure.code : "unknown";
                 console.error("OneDrive sign-in failed: " + code);
@@ -723,8 +723,8 @@ module BMA.OneDrive {
             this.Execute("OneDriveStateChanged", { state: this.state, reason: this.reason, pending: this.pending.length });
         }
 
-        private Notice(message: string): void {
-            this.Execute("OneDriveNotice", { message: message });
+        private Notice(kind: string, message: string): void {
+            this.Execute("OneDriveNotice", { kind: kind, message: message });
         }
 
         private Execute(command: string, args: any): void {

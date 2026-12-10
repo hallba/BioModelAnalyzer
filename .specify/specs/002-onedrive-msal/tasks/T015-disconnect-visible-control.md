@@ -104,7 +104,7 @@ MSAL v5 removed `logout()`; `logoutPopup` would end the Microsoft session, which
 
 **Completed:** 2026-12-10
 **Actual Effort:** see session
-**Notes:** Disconnect clears the MSAL cache only (no Microsoft sign-out); visible Connect/Disconnect link in #onedrive-status. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
+**Notes:** Disconnect clears the MSAL cache only (no Microsoft sign-out); visible Connect/Disconnect link in #onedrive-status. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites). Revised after owner testing (2026-12-10): the Connect/Disconnect text links were removed as clutter. The switcher keeps its original behaviour (left-click connects or switches OneDrive/local view; right-click connects, reconnects or disconnects) and now carries a state-dependent tooltip that names these actions, so disconnect stays discoverable.
 
 ---
 
