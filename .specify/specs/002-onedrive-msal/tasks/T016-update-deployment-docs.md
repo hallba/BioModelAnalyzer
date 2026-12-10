@@ -1,6 +1,6 @@
 # Task T016: Update deployment documentation for the new OneDrive setup
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 45m
 **Dependencies:** T003, T004
 **Phase:** Phase 8 - Polish & Verification
@@ -92,9 +92,9 @@ Docs only.
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** PRODUCTION.md: SPA platform, Files.ReadWrite + User.Read (no admin consent), callback header pitfalls and curl check. IMPLEMENTATION_SUMMARY.md updated. LinuxDeployment.md has no OneDrive content; unchanged.
 
 ---
 

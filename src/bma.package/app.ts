@@ -822,6 +822,7 @@ function loadScript(version) {
     });
 
     $("#btn-onedrive-switcher").mousedown(function (args) {
+        if ($(this).hasClass("unavailable")) return; // OneDrive cannot be used on this page (see OneDriveStateChanged)
         if (args.button === 2) {
             window.Commands.Execute("TurnRepository", { toggleFunc: () => { $("#signin :button").click(); } });
         } else {
@@ -1140,6 +1141,66 @@ function loadScript(version) {
     var oneDriveSettings = new BMA.OneDrive.OneDriveSettings(onedriveAppId, onedriveRedirectUrl, "signin");
 
     var connector = new BMA.OneDrive.OneDriveConnector(oneDriveSettings);
+
+    // OneDrive connection status next to the storage panel's OneDrive switcher:
+    // Connect / Disconnect link, "waiting for sign-in" with Cancel, the Reconnect prompt, and notices.
+    // Links call the connector directly so that sign-in popups open within the click.
+    var oneDriveStatus = $("<div></div>").attr("id", "onedrive-status").addClass("onedrive-status");
+    $("#btn-onedrive-switcher").after(oneDriveStatus);
+    var oneDriveNoticeTimer: number = undefined;
+    var oneDriveLink = function (text: string, action: () => void) {
+        return $("<a href=\"#\"></a>").text(text).on("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            action();
+        });
+    };
+    window.Commands.On("OneDriveStateChanged", (args: { state: string; reason: string; pending: number }) => {
+        var states = BMA.OneDrive.ConnectionStates;
+        var unavailable = args.state === states.Unavailable;
+        $("#btn-onedrive-switcher, .onedrive-refresh-btn").toggleClass("unavailable", unavailable);
+        $("#btn-onedrive-switcher").attr("title", unavailable ? args.reason : "OneDrive");
+        if (oneDriveNoticeTimer !== undefined) {
+            window.clearTimeout(oneDriveNoticeTimer);
+            oneDriveNoticeTimer = undefined;
+        }
+        oneDriveStatus.empty().removeClass("prompt");
+        switch (args.state) {
+            case states.Disconnected:
+                oneDriveStatus.append(oneDriveLink("Connect OneDrive", () => connector.Connect()));
+                break;
+            case states.Restoring:
+                oneDriveStatus.append($("<span></span>").text("Connecting to OneDrive\u2026"));
+                break;
+            case states.Connecting:
+                oneDriveStatus.append($("<span></span>").text("Waiting for Microsoft sign-in\u2026 "))
+                    .append(oneDriveLink("Cancel", () => connector.CancelConnect()));
+                break;
+            case states.Connected:
+                oneDriveStatus.append(oneDriveLink("Disconnect OneDrive", () => connector.Disconnect()));
+                break;
+            case states.NeedsReconnect:
+                if (args.pending > 0) {
+                    oneDriveStatus.addClass("prompt")
+                        .append($("<span></span>").text("OneDrive needs you to sign in again. "))
+                        .append(oneDriveLink("Reconnect", () => connector.Reconnect()))
+                        .append(" ")
+                        .append(oneDriveLink("Not now", () => connector.DismissReconnect()));
+                } else {
+                    oneDriveStatus.append(oneDriveLink("Reconnect to OneDrive", () => connector.Reconnect()));
+                }
+                break;
+            default: // Starting, Unavailable: nothing to offer
+                break;
+        }
+    });
+    window.Commands.On("OneDriveNotice", (args: { message: string }) => {
+        var notice = $("<span></span>").addClass("onedrive-notice").text(args.message);
+        oneDriveStatus.find(".onedrive-notice").remove();
+        oneDriveStatus.append(notice);
+        if (oneDriveNoticeTimer !== undefined) window.clearTimeout(oneDriveNoticeTimer);
+        oneDriveNoticeTimer = window.setTimeout(() => { notice.remove(); oneDriveNoticeTimer = undefined; }, 6000);
+    });
 
     var oneDriveRepositoryTool = new BMA.LocalRepositoryTool(messagebox);//new BMA.OneDrive.OneDriveRepository;
     var changesCheckerTool = new BMA.ChangesChecker();

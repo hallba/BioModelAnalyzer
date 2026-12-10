@@ -1,6 +1,6 @@
 # Task T008: Connect flow: sign-in button, popup, waiting state
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 2h
 **Dependencies:** T007 (connector state machine)
 **Phase:** Phase 4 - US1 Connect OneDrive and use my models (P1)
@@ -106,9 +106,9 @@ Interactive MSAL calls must run synchronously inside the click handler (no await
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** Connect via loginPopup; Connecting/waiting state with Cancel; cancelled/blocked/network become short notices, other failures go to onLoginFailed. Manual 60 s popup timeout is MSAL's. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 

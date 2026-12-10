@@ -1,6 +1,6 @@
 # Task T011: Restore the connection at page load and across tabs
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 1.5h
 **Dependencies:** T008 (connect flow)
 **Phase:** Phase 5 - US2 Stay connected for a long session (P1)
@@ -98,9 +98,9 @@ MSAL encrypts its localStorage cache with a session-cookie key, so after a brows
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** Silent restore on Enable when an account is cached; storage-event listener reacts to connect/disconnect in other tabs (needs confirmation in T012, MSAL keeps an in-memory cache). Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 

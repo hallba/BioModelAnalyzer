@@ -1,6 +1,6 @@
 # Task T015: Disconnect and a visible Connect/Disconnect control
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 2h
 **Dependencies:** T008 (connect flow)
 **Phase:** Phase 7 - US4 Disconnect OneDrive (P2)
@@ -102,9 +102,9 @@ MSAL v5 removed `logout()`; `logoutPopup` would end the Microsoft session, which
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** Disconnect clears the MSAL cache only (no Microsoft sign-out); visible Connect/Disconnect link in #onedrive-status. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 

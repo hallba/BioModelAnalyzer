@@ -1,6 +1,6 @@
 # Task T009b: Graph: save, load, exists, remove
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 1.5h
 **Dependencies:** T006
 **Phase:** Phase 4 - US1 Connect OneDrive and use my models (P1)
@@ -96,9 +96,9 @@ Download URLs expire in about an hour — always fetch immediately after obtaini
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** SaveFile (PUT :/name:/content), LoadFile via @microsoft.graph.downloadUrl without auth header (falls back to select= if $select omits the annotation), FileExists (404 -> false), RemoveFile (204 -> true). Unverified against live Graph until T010. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 

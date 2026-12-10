@@ -1,6 +1,6 @@
 # Task T014: Plain-language OneDrive error messages in presenters
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 1h
 **Dependencies:** T006 (error objects carry message)
 **Phase:** Phase 6 - US3 Reconnect without losing work (P2)
@@ -95,9 +95,9 @@ Keep wording consistent with contract §2.5.
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** OneDriveStoragePresenter.ErrorText used for remove and new SaveModel failure handler; onLoginFailed explains organisation consent errors (AADSTS65001/90094/90008). Type-checks clean.
 
 ---
 

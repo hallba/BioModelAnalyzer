@@ -1,6 +1,6 @@
 # Task T006: Implement the Graph request helper and error mapping
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 1.5h
 **Dependencies:** T005 (token provider)
 **Phase:** Phase 2 - Foundational
@@ -101,9 +101,9 @@ Use `$.ajax` (jQuery 2.1.4) to match the codebase. Keep timings injectable (e.g.
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** OneDrive.Request: Bearer header, absolute nextLink passthrough, 401 retry once with forceRefresh, 429/503 retry once after Retry-After (cap 10 s), allowNotFound, interaction_required delegated to connector. MapHttpError gives plain messages for 0/403/404/429. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 

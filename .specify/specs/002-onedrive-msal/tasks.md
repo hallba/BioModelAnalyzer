@@ -34,8 +34,8 @@ Vendor MSAL, replace the callback page, fix callback headers, ease local config.
 
 Token provider and Graph helper that every story builds on. **No user story work starts before this phase is done.**
 
-- [ ] T005 [Implement MsalTokenProvider](tasks/T005-msal-token-provider.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/TestComponents/MsalStub.ts`, `src/bma.package/test/OneDriveTokenProviderTest.ts`
-- [ ] T006 [Implement the Graph request helper and error mapping](tasks/T006-graph-request-helper.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveGraphClientTest.ts`
+- [X] T005 [Implement MsalTokenProvider](tasks/T005-msal-token-provider.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/TestComponents/MsalStub.ts`, `src/bma.package/test/OneDriveTokenProviderTest.ts`
+- [X] T006 [Implement the Graph request helper and error mapping](tasks/T006-graph-request-helper.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveGraphClientTest.ts`
 
 **Checkpoint**: foundation ready; story phases can begin.
 
@@ -47,7 +47,7 @@ Goal: whatever happens to OneDrive, the tool loads and local storage works (FR-0
 
 **Independent test**: Block `login.microsoftonline.com` or empty the client ID → tool loads, OneDrive control disabled with reason (quickstart items 14–15).
 
-- [ ] T007 [US5] [Connector state machine with fail-soft start-up and Unavailable UI](tasks/T007-connector-fail-soft.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/app.ts`, `src/bma.package/css/StyleSheet.less`, `src/bma.package/test/OneDriveConnectorTest.ts`
+- [X] T007 [US5] [Connector state machine with fail-soft start-up and Unavailable UI](tasks/T007-connector-fail-soft.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/app.ts`, `src/bma.package/css/StyleSheet.less`, `src/bma.package/test/OneDriveConnectorTest.ts`
 
 ---
 
@@ -57,10 +57,10 @@ Goal: connect with a personal or work/school account and list/open/save/delete/c
 
 **Independent test**: Fresh profile → Connect → list shows BioModelAnalyzer models; save/open/delete/copy work; legacy personal-account models open (items 1–6).
 
-- [ ] T008 [US1] [Connect flow: sign-in button, popup, waiting state](tasks/T008-connect-flow.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/app.ts`, `src/bma.package/css/StyleSheet.less`, `src/bma.package/test/OneDriveConnectorTest.ts`
-- [ ] T009 [US1] [Port IOneDrive operations to Microsoft Graph (parent)](tasks/T009-port-ionedrive-graph.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveGraphClientTest.ts`
-  - [ ] T009a [US1] [Graph: profile, folders and listing with paging](tasks/T009a-graph-folders-listing.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveGraphClientTest.ts`
-  - [ ] T009b [US1] [Graph: save, load, exists, remove](tasks/T009b-graph-file-operations.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveGraphClientTest.ts`
+- [X] T008 [US1] [Connect flow: sign-in button, popup, waiting state](tasks/T008-connect-flow.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/app.ts`, `src/bma.package/css/StyleSheet.less`, `src/bma.package/test/OneDriveConnectorTest.ts`
+- [X] T009 [US1] [Port IOneDrive operations to Microsoft Graph (parent)](tasks/T009-port-ionedrive-graph.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveGraphClientTest.ts`
+  - [X] T009a [US1] [Graph: profile, folders and listing with paging](tasks/T009a-graph-folders-listing.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveGraphClientTest.ts`
+  - [X] T009b [US1] [Graph: save, load, exists, remove](tasks/T009b-graph-file-operations.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveGraphClientTest.ts`
 - [ ] T010 [US1] [Manual US1 verification with real accounts](tasks/T010-verify-us1-manual.md) — `(no code) .specify/specs/002-onedrive-msal/quickstart.md`
 
 **Checkpoint (MVP)**: with US5 + US1 done, OneDrive works again. MSAL renews tokens silently while the page stays open (up to 24 h), but a reload or new tab needs Connect again until US2 (T011) adds restore-on-load.
@@ -73,7 +73,7 @@ Goal: no prompts during a working session, across reloads and tabs (FR-005, FR-0
 
 **Independent test**: Connect, reload, open a second tab, idle >1 h → no prompts (items 7, 8).
 
-- [ ] T011 [US2] [Restore the connection at page load and across tabs](tasks/T011-restore-session.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveConnectorTest.ts`
+- [X] T011 [US2] [Restore the connection at page load and across tabs](tasks/T011-restore-session.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/test/OneDriveConnectorTest.ts`
 - [ ] T012 [US2] [Manual long-session verification](tasks/T012-verify-us2-manual.md) — `(no code) .specify/specs/002-onedrive-msal/quickstart.md`
 
 ---
@@ -84,8 +84,8 @@ Goal: when Microsoft needs the user, a click reconnects and the action completes
 
 **Independent test**: Delete MSAL refresh token, edit, save → prompt → reconnect → save completes, editor intact (items 9–11).
 
-- [ ] T013 [US3] [Reconnect prompt with pending-action resume](tasks/T013-reconnect-prompt.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/app.ts`, `src/bma.package/css/StyleSheet.less`, `src/bma.package/test/OneDriveConnectorTest.ts`
-- [ ] T014 [P] [US3] [Plain-language OneDrive error messages in presenters](tasks/T014-onedrive-error-messages.md) — `src/bma.package/script/presenters/onedrivestoragepresenter.ts`, `src/bma.package/script/presenters/storagepresenter.ts`
+- [X] T013 [US3] [Reconnect prompt with pending-action resume](tasks/T013-reconnect-prompt.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/app.ts`, `src/bma.package/css/StyleSheet.less`, `src/bma.package/test/OneDriveConnectorTest.ts`
+- [X] T014 [P] [US3] [Plain-language OneDrive error messages in presenters](tasks/T014-onedrive-error-messages.md) — `src/bma.package/script/presenters/onedrivestoragepresenter.ts`, `src/bma.package/script/presenters/storagepresenter.ts`
 
 ---
 
@@ -95,7 +95,7 @@ Goal: a visible control disconnects BMA only (FR-014, FR-015).
 
 **Independent test**: Connect, disconnect, reload → disconnected; other Microsoft sites still signed in (item 12).
 
-- [ ] T015 [US4] [Disconnect and a visible Connect/Disconnect control](tasks/T015-disconnect-visible-control.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/app.ts`, `src/bma.package/css/StyleSheet.less`, `src/bma.package/test/OneDriveConnectorTest.ts`
+- [X] T015 [US4] [Disconnect and a visible Connect/Disconnect control](tasks/T015-disconnect-visible-control.md) — `src/bma.package/script/onedrive/OneDrive.ts`, `src/bma.package/app.ts`, `src/bma.package/css/StyleSheet.less`, `src/bma.package/test/OneDriveConnectorTest.ts`
 
 ---
 
@@ -103,7 +103,7 @@ Goal: a visible control disconnects BMA only (FR-014, FR-015).
 
 Docs, build/test verification, acceptance and rollout.
 
-- [ ] T016 [P] [Update deployment documentation for the new OneDrive setup](tasks/T016-update-deployment-docs.md) — `docs/deployment/PRODUCTION.md`, `docs/deployment/IMPLEMENTATION_SUMMARY.md`, `docs/LinuxDeployment.md`
+- [X] T016 [P] [Update deployment documentation for the new OneDrive setup](tasks/T016-update-deployment-docs.md) — `docs/deployment/PRODUCTION.md`, `docs/deployment/IMPLEMENTATION_SUMMARY.md`, `docs/LinuxDeployment.md`
 - [ ] T017 [Build, type-check and test verification](tasks/T017-build-test-verification.md) — `(verification) src/BmaLinuxApi/Dockerfile`, `src/bma.package/karma.conf.js`
 - [ ] T018 [Full acceptance and production rollout (owner)](tasks/T018-acceptance-production-rollout.md) — `(no code) .specify/specs/002-onedrive-msal/quickstart.md`
 

@@ -1,6 +1,6 @@
 # Task T013: Reconnect prompt with pending-action resume
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 2.5h
 **Dependencies:** T006, T011
 **Phase:** Phase 6 - US3 Reconnect without losing work (P2)
@@ -106,9 +106,9 @@ Popup must be opened directly from the click (no await beforehand).
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** Deviation: all queued actions are resumed after reconnect (not just the newest per operation); Not now rejects them with a plain message. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 

@@ -1,6 +1,6 @@
 # Task T007: Connector state machine with fail-soft start-up and Unavailable UI
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 2h
 **Dependencies:** T005 (token provider)
 **Phase:** Phase 3 - US5 The tool always starts (P1)
@@ -109,9 +109,9 @@ State machine per data-model.md §2. Only Unavailable and Disconnected are reach
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** Enable never throws; Unavailable state greys the switcher with a tooltip; OneDriveStateChanged/OneDriveNotice commands drive #onedrive-status in app.ts. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 

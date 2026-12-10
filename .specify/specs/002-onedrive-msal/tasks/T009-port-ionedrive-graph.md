@@ -1,6 +1,6 @@
 # Task T009: Port IOneDrive operations to Microsoft Graph (parent)
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 3h (total)
 **Dependencies:** T006 (graph helper)
 **Phase:** Phase 4 - US1 Connect OneDrive and use my models (P1)
@@ -96,9 +96,9 @@ Complete subtasks in order. Each subtask file follows this same template.
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** See T009a/T009b. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 

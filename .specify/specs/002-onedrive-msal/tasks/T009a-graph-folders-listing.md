@@ -1,6 +1,6 @@
 # Task T009a: Graph: profile, folders and listing with paging
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 1.5h
 **Dependencies:** T006
 **Phase:** Phase 4 - US1 Connect OneDrive and use my models (P1)
@@ -100,9 +100,9 @@ Part of US1 (FR-009, FR-012, FR-013).
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** GetUserProfile, CreateFolder (409 -> FindFolder), FindFolder and EnumerateFiles with @odata.nextLink paging (fixes old base-URL-prefix bug); EnumerateSharedWithMeFiles returns [] (endpoint deprecated). Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 

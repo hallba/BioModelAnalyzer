@@ -43,9 +43,8 @@ module BMA {
                         if (result)
                             window.Commands.Execute("OneDriveStorageChanged", {});
                         //that.driver.SetOnLoading(false);
-                    }).fail(function () {
-                        //that.messagebox.Show("Failed to remove model");
-                        that.driver.Message("Failed to remove model");
+                    }).fail(function (err) {
+                        that.driver.Message(OneDriveStoragePresenter.ErrorText(err, "Failed to remove model"));
                         that.driver.SetOnLoading(false);
                     });
                 });
@@ -98,6 +97,9 @@ module BMA {
                             that.tool.SaveModel(key, JSON.parse(appModel.Serialize())).done(function () {
                                 window.Commands.Execute("OneDriveStorageChanged", {});
                                 that.checker.Snapshot(that.appModel);
+                            }).fail(function (err) {
+                                // The model stays in the editor; tell the user it was not saved (FR-018).
+                                that.messagebox.Show(OneDriveStoragePresenter.ErrorText(err, "The model could not be saved to OneDrive."));
                             });
                         }
                         catch (ex) {
@@ -190,6 +192,13 @@ module BMA {
                     that.driver.SetItems([]);
                     that.driver.SetOnLoading(false);
                 });
+            }
+
+            /// User-facing text for a failed OneDrive operation (OneDriveError.message, else fallback).
+            public static ErrorText(err: any, fallback: string): string {
+                if (err && typeof err.message === "string" && err.message.length > 0) return err.message;
+                if (err && typeof err.statusText === "string" && err.statusText.length > 0 && err.statusText !== "error") return err.statusText;
+                return fallback;
             }
 
             public SetOnActiveCallback(callback: Function) {

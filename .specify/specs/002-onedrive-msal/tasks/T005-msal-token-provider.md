@@ -1,6 +1,6 @@
 # Task T005: Implement MsalTokenProvider
 
-**Status:** [x] Pending | [ ] In Progress | [ ] Complete
+**Status:** [ ] Pending | [ ] In Progress | [x] Complete
 **Effort:** 2h
 **Dependencies:** T001 (MSAL loaded on the page)
 **Phase:** Phase 2 - Foundational
@@ -114,9 +114,9 @@ MSAL v5: `new PublicClientApplication(cfg)` then `await initialize()`; removed `
 
 > Fill this in when task is complete
 
-**Completed:**
-**Actual Effort:**
-**Notes:**
+**Completed:** 2026-12-10
+**Actual Effort:** see session
+**Notes:** MsalTokenProvider in OneDrive.ts: Initialize rejects {kind:'unavailable'} for missing library/config/initialize failure; GetToken (silent, forceRefresh), LoginInteractive (loginPopup, select_account), ReconnectInteractive (acquireTokenPopup), Disconnect (clearCache); one interactive call at a time; errors classified by errorCode. MsalStub + 15 specs. Karma: all OneDrive specs pass (322 run; the 19 failures are pre-existing Monaco/Keyframes suites).
 
 ---
 
