@@ -100,6 +100,8 @@ This document summarizes the production deployment implementation for BioModelAn
 - Environment-based configuration
 - No hardcoded credentials
 - Supports multiple redirect URIs for testing/production
+- Sign-in via MSAL.js v5 (auth code + PKCE); Azure app registered as a **Single-page application**; files via Microsoft Graph (spec `.specify/specs/002-onedrive-msal/`). The retired Live SDK is no longer used.
+- Local testing: put a `config/config.js` in place and run `./build.sh run` (it is mounted automatically)
 
 ## Configuration Examples
 

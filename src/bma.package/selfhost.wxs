@@ -495,12 +495,6 @@
                         <Component Id="cmpBB975FA95E612C9F8E687B1C545FEF6A" Guid="{5D9BC228-0FA7-45BB-B8C8-2F99227175E9}">
                             <File Id="filAFA2126F7CF0FD2F1BD064684039027E" KeyPath="yes" Source="$(var.bma.selfhost.TargetDir)\bma.client\html\ModelStorageSample.html" />
                         </Component>
-                        <Component Id="cmp7BB426229596EC16F00E0EA793CE7EC8" Guid="{BE5F4E6A-3FE3-4BE3-93B2-54849F5918C5}">
-                            <File Id="filA16CB42CC6430B0FC8130A20C6C6F347" KeyPath="yes" Source="$(var.bma.selfhost.TargetDir)\bma.client\html\OneDriveRepository.html" />
-                        </Component>
-                        <Component Id="cmpEBAD5E717F970BABF3BE6FA06F3F4AE3" Guid="{EC27F98E-B21E-4130-BF04-08971F6457D1}">
-                            <File Id="filF19D5A487F143F7DB68ABB0B8F1352AE" KeyPath="yes" Source="$(var.bma.selfhost.TargetDir)\bma.client\html\OneDriveSample.html" />
-                        </Component>
                         <Component Id="cmp276F9CFC59C165307490676A48C5CB62" Guid="{6FBC8E78-367E-4356-9682-0F7F919C0926}">
                             <File Id="fil59ACA2C8B9568D223CDC29D05242259F" KeyPath="yes" Source="$(var.bma.selfhost.TargetDir)\bma.client\html\StatesEditorSample.html" />
                         </Component>
@@ -1778,8 +1772,6 @@
             <ComponentRef Id="cmp18DB57992278638E921A477EBAE50908" />
             <ComponentRef Id="cmp8EC828C171AC88B2281C256BE15ED58B" />
             <ComponentRef Id="cmpBB975FA95E612C9F8E687B1C545FEF6A" />
-            <ComponentRef Id="cmp7BB426229596EC16F00E0EA793CE7EC8" />
-            <ComponentRef Id="cmpEBAD5E717F970BABF3BE6FA06F3F4AE3" />
             <ComponentRef Id="cmp276F9CFC59C165307490676A48C5CB62" />
             <ComponentRef Id="cmp2628470D2E6589DB3E23B5F572621A7A" />
             <ComponentRef Id="cmp517945F6EC4B972CE638E663F769644E" />

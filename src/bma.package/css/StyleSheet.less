@@ -2619,6 +2619,33 @@ textarea {
                     &.turned-off {
                         background: url("../images/repository/One_Drive_On_Inactive.svg") no-repeat;
                     }
+
+                    &.unavailable {
+                        opacity: 0.35;
+                        cursor: not-allowed;
+                    }
+                }
+
+                // OneDrive connection status under the switcher (built in app.ts)
+                &.onedrive-status {
+                    position: absolute;
+                    top: 52px;
+                    left: 0;
+                    white-space: nowrap;
+                    font-size: 10px;
+                    color: #999999;
+                    cursor: default;
+                    z-index: 5;
+
+                    a {
+                        color: #3b78e7;
+                        cursor: pointer;
+                        text-decoration: none;
+
+                        &:hover {
+                            text-decoration: underline;
+                        }
+                    }
                 }
 
                 &.onedrive-refresh-btn {

@@ -315,3 +315,11 @@ src/bma.selfhost_install/*.*
 .fake
 .claude/settings.local.json
 ci-plan.md
+
+# Deployment-generated config and secrets (templates stay tracked)
+config/config.js
+config/production.env
+config/nginx/bma.conf
+config/ssl/
+.env
+.env.*

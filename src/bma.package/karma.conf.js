@@ -1,7 +1,7 @@
 // Karma configuration for BMA frontend Jasmine tests.
 // Mirrors the load order from Chutzpah.json, replacing Chutzpah's built-in
 // Jasmine runtime with karma-jasmine. Run with:
-//   npx karma start --single-run karma.conf.js
+//   npx karma start karma.conf.js --single-run
 //
 // Prerequisites (run from repo root first):
 //   bash scripts/prepare-frontend-deps.sh

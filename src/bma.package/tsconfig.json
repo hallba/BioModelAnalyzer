@@ -4,6 +4,7 @@
     "sourceMap": true,
     "noImplicitAny": false,
     "noEmitOnError": false,
+    "types": [ "jquery", "jqueryui" ],
     "removeComments": false,
     "jsx": "preserve",
     "skipLibCheck": true,

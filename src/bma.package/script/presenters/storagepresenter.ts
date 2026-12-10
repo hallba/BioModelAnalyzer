@@ -121,6 +121,13 @@ module BMA {
                     that.isConnectedToOneDrive = false;
                     that.activePresenter = "local";
                     console.error("Login failed: " + failure.error_description);
+                    // Organisations can block apps until an administrator approves them.
+                    var code = String(failure && failure.error ? failure.error : "");
+                    if (/consent|AADSTS65001|AADSTS90094|AADSTS90008/i.test(code + " " + (failure.error_description || ""))) {
+                        that.messagebox.Show("OneDrive could not be connected: your organisation may need to approve BioModelAnalyzer first. You can keep using local storage.");
+                    } else {
+                        that.messagebox.Show("OneDrive could not be connected. You can keep using local storage.");
+                    }
                 };
 
                 var onLogout = function (logout) {
@@ -137,8 +144,12 @@ module BMA {
                     console.log("Logout");
                 };
 
-                //TODO: Renable before producrion publish
-                connector.Enable(onLogin, onLoginFailed, onLogout);
+                // A storage-provider failure must never abort app start-up.
+                try {
+                    connector.Enable(onLogin, onLoginFailed, onLogout);
+                } catch (e) {
+                    console.error("OneDrive connector failed to initialise; continuing with local storage only.", e);
+                }
 
                 //that.driver.SetOnSignInCallback(function () {
                 //});

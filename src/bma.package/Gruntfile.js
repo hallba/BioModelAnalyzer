@@ -127,6 +127,9 @@ module.exports = function (grunt) {
             },
             prebuild: {
                 files: [
+                    // MSAL.js (OneDrive sign-in): UMD build exposing window.msal, and the redirect bridge used by html/callback.html
+                    { src: 'node_modules/@azure/msal-browser/lib/msal-browser.min.js', dest: '../bma.client/js/msal/msal-browser.min.js' },
+                    { src: 'node_modules/@azure/msal-browser/lib/redirect-bridge/msal-redirect-bridge.min.js', dest: '../bma.client/js/msal/msal-redirect-bridge.min.js' },
                     { src: '../../paket-files/carhartl/jquery-cookie/jquery.cookie.js', dest: 'js/jquery.cookie.js' },
                     { src: '../../paket-files/carhartl/jquery-cookie/jquery.cookie.js', dest: '../bma.client/js/jquery.cookie.js' },
                     { src: '../../paket-files/ChenWenBrian/FileSaver.js/FileSaver.js', dest: 'js/FileSaver.js' },

@@ -102,7 +102,9 @@ Internet → nginx:443 (HTTPS) → bma-app:8020 (HTTP)
 
 ## OneDrive App Registration
 
-OneDrive integration allows users to save and load models from their OneDrive accounts. This requires registering an application in the Microsoft Azure Portal.
+OneDrive integration allows users to save and load models from their OneDrive accounts. This requires registering an application in the Microsoft Azure Portal (Microsoft Entra ID).
+
+BMA signs users in with MSAL.js v5 (auth code flow with PKCE) and calls Microsoft Graph. The app must be registered as a **Single-page application**; the old Live SDK / implicit-flow setup no longer works. Design details: `.specify/specs/002-onedrive-msal/` (quickstart.md has a test checklist).
 
 ### Step 1: Create Microsoft Azure Account
 
@@ -129,10 +131,10 @@ Fill in the registration form:
 - This allows both work/school and personal Microsoft accounts
 
 **Redirect URI**:
-- Platform: **Web**
+- Platform: **Single-page application (SPA)** (not "Web")
 - URL: `https://biomodelanalyzer.org/html/callback.html`
   - Replace `biomodelanalyzer.org` with your actual domain
-  - For local testing: `https://your-server-ip/html/callback.html`
+  - For local testing: `http://localhost:8020/html/callback.html`
 
 Click **Register**
 
@@ -152,18 +154,25 @@ After registration, you'll see the app overview page:
 4. Select "Delegated permissions"
 5. Search for and add these permissions:
    - `Files.ReadWrite` - Read and write user files
-   - `Files.ReadWrite.All` - Read and write all files user can access
-   - `offline_access` - Maintain access to data
+   - `offline_access` - Maintain access to data (lets BMA renew access silently during a session)
    - `User.Read` - Sign in and read user profile
 6. Click "Add permissions"
-7. Click "Grant admin consent" (if you have admin rights)
+7. No admin consent is needed for these permissions; users consent on first sign-in.
+   (`Files.ReadWrite.All` is not needed: BMA no longer lists files shared with the user.)
+
+### Step 5b: Authentication settings
+
+In "Authentication":
+- Leave **Access tokens** and **ID tokens** (implicit grant) **unticked**.
+- Leave **Allow public client flows** set to **No**.
+- Optional, for users in other organisations: complete **publisher verification** (Branding & properties), otherwise their tenants may require administrator approval before they can connect.
 
 ### Step 6: Add Additional Redirect URIs (Optional)
 
 For testing environments, you may want multiple redirect URIs:
 
 1. In the left sidebar, click "Authentication"
-2. Under "Platform configurations" → "Web", click "Add URI"
+2. Under "Platform configurations" → "Single-page application", click "Add URI"
 3. Add additional URIs:
    - Local testing: `http://localhost:8020/html/callback.html`
    - Staging: `https://staging.biomodelanalyzer.org/html/callback.html`
@@ -175,6 +184,10 @@ For testing environments, you may want multiple redirect URIs:
 - Correct: `https://biomodelanalyzer.org/html/callback.html`
 - Wrong: `https://biomodelanalyzer.org` (missing path)
 - Wrong: `http://biomodelanalyzer.org/html/callback.html` (http instead of https)
+
+❌ **Redirect URI under the "Web" platform**: sign-in fails (e.g. AADSTS9002326/AADSTS9002325). Register it under **Single-page application**.
+
+❌ **Callback page served with the wrong headers**: `html/callback.html` hosts MSAL's redirect bridge. It must not be sent with a `Cross-Origin-Opener-Policy` header; the nginx template (`config/nginx/bma.conf.template`) sets the correct headers for it.
 
 ❌ **Missing permissions**: OneDrive won't work without Files.ReadWrite permissions
 
@@ -474,9 +487,10 @@ Useful commands:
    ```
 
 4. **Test OneDrive**:
-   - Click OneDrive button in BMA interface
-   - Should redirect to Microsoft login
-   - After login, should return to BMA
+   - Click "Connect OneDrive" under the OneDrive button in the model storage panel
+   - A Microsoft sign-in popup opens; after sign-in it closes and your BioModelAnalyzer models are listed
+   - Reload the page: OneDrive reconnects without a prompt
+   - `curl -sI https://biomodelanalyzer.org/html/callback.html` shows `Content-Security-Policy: default-src 'self'; script-src 'self'; frame-ancestors 'self'`, `Cache-Control: no-store`, and no `Cross-Origin-Opener-Policy`
 
 ### Stop Production
 

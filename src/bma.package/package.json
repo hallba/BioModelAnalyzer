@@ -4,6 +4,7 @@
   "private": true,
   "main": "Gruntfile.js",
   "devDependencies": {
+    "@azure/msal-browser": "5.31.1",
     "@types/jquery": "^2.0.68",
     "@types/jqueryui": "^1.12.24",
     "grunt": "^1.0.4",

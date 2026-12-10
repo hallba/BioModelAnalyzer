@@ -285,13 +285,11 @@
     <Content Include="html\LRATestingPage.html" />
     <Content Include="html\LayoutSample.html" />
     <Content Include="html\ModelStorageSample.html" />
-    <Content Include="html\OneDriveRepository.html" />
     <Content Include="html\TargetFunctionParserSample.html" />
     <Content Include="html\LTLFormulaViewSample.html" />
     <Content Include="html\LTLResultsCompactViewerSample.html" />
     <Content Include="html\LTLFormulaParserSample.html" />
     <Content Include="html\MemoryLeakTestPage.html" />
-    <Content Include="html\OneDriveSample.html" />
     <Content Include="html\StatesEditorSample.html" />
     <Content Include="html\LTLResultsViewerSample.html" />
     <Content Include="html\StateTooltipSample.html" />

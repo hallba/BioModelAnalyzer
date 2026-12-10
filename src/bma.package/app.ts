@@ -822,6 +822,7 @@ function loadScript(version) {
     });
 
     $("#btn-onedrive-switcher").mousedown(function (args) {
+        if ($(this).hasClass("unavailable")) return; // OneDrive cannot be used on this page (see OneDriveStateChanged)
         if (args.button === 2) {
             window.Commands.Execute("TurnRepository", { toggleFunc: () => { $("#signin :button").click(); } });
         } else {
@@ -1140,6 +1141,82 @@ function loadScript(version) {
     var oneDriveSettings = new BMA.OneDrive.OneDriveSettings(onedriveAppId, onedriveRedirectUrl, "signin");
 
     var connector = new BMA.OneDrive.OneDriveConnector(oneDriveSettings);
+
+    // OneDrive feedback. The switcher button itself connects, disconnects and reconnects.
+    // - While the sign-in popup is open: a small "waiting" line beside the switcher, with Cancel.
+    // - When Microsoft needs the user to sign in again while a save/load is waiting: a dialog
+    //   (Reconnect / Not now), so it is seen even when the storage panel is closed.
+    // - When sign-in is blocked by the browser or cannot reach Microsoft: a dialog with OK.
+    // Buttons call the connector directly so that the sign-in popup opens within the click.
+    var oneDriveStatus = $("<div></div>").attr("id", "onedrive-status").addClass("onedrive-status");
+    $("#btn-onedrive-switcher").after(oneDriveStatus);
+    var oneDriveReconnectDialog: JQuery = undefined;
+    var closeOneDriveReconnectDialog = function () {
+        if (oneDriveReconnectDialog) {
+            oneDriveReconnectDialog.remove();
+            oneDriveReconnectDialog = undefined;
+        }
+    };
+    var showOneDriveDialog = function (id: string, message: string, actions: { button: string; callback: () => void }[]): JQuery {
+        $("#" + id).remove();
+        var dialog = $("<div></div>").attr("id", id).appendTo("body");
+        (<any>dialog).userdialog({
+            message: $("<div></div>").text(message).html(),
+            actions: actions.map((a) => ({
+                button: a.button,
+                callback: (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    dialog.remove();
+                    a.callback();
+                }
+            }))
+        });
+        return dialog;
+    };
+    window.Commands.On("OneDriveStateChanged", (args: { state: string; reason: string; pending: number }) => {
+        var states = BMA.OneDrive.ConnectionStates;
+        var unavailable = args.state === states.Unavailable;
+        $("#btn-onedrive-switcher, .onedrive-refresh-btn").toggleClass("unavailable", unavailable);
+        // The switcher's tooltip says what its clicks do (see the mousedown handler above):
+        // left-click connects, or when connected switches between OneDrive and local models;
+        // right-click connects, reconnects or disconnects.
+        var tooltip: string;
+        switch (args.state) {
+            case states.Unavailable: tooltip = args.reason; break;
+            case states.Disconnected: tooltip = "OneDrive: click to connect"; break;
+            case states.Connected: tooltip = "OneDrive: click to switch between OneDrive and local models, right-click to disconnect"; break;
+            case states.NeedsReconnect: tooltip = "OneDrive needs you to sign in again: right-click to reconnect"; break;
+            default: tooltip = "OneDrive: connecting\u2026"; break; // Starting, Restoring, Connecting
+        }
+        $("#btn-onedrive-switcher").attr("title", tooltip);
+
+        oneDriveStatus.empty();
+        if (args.state === states.Connecting) {
+            var cancel = $("<a href=\"#\"></a>").text("Cancel").on("click", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                connector.CancelConnect();
+            });
+            oneDriveStatus.append($("<span></span>").text("Waiting for Microsoft sign-in\u2026 ")).append(cancel);
+        }
+
+        if (args.state === states.NeedsReconnect && args.pending > 0) {
+            if (!oneDriveReconnectDialog) {
+                oneDriveReconnectDialog = showOneDriveDialog("onedrive-reconnect-dialog",
+                    "OneDrive needs you to sign in again to finish saving or opening your model.", [
+                        { button: "Reconnect", callback: () => { oneDriveReconnectDialog = undefined; connector.Reconnect(); } },
+                        { button: "Not now", callback: () => { oneDriveReconnectDialog = undefined; connector.DismissReconnect(); } }
+                    ]);
+            }
+        } else {
+            closeOneDriveReconnectDialog();
+        }
+    });
+    window.Commands.On("OneDriveNotice", (args: { kind: string; message: string }) => {
+        if (args.kind === "cancelled") return; // the user cancelled it themselves
+        showOneDriveDialog("onedrive-notice-dialog", args.message, [{ button: "OK", callback: () => { } }]);
+    });
 
     var oneDriveRepositoryTool = new BMA.LocalRepositoryTool(messagebox);//new BMA.OneDrive.OneDriveRepository;
     var changesCheckerTool = new BMA.ChangesChecker();
